@@ -1,0 +1,23 @@
+[project]
+name = "site-checker-bot"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["aiogram>=3.13,<4", "aiohttp>=3.10"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
